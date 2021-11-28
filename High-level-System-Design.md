@@ -28,8 +28,9 @@ Provide a centralized source of near-realtime data engineering/data infrastructu
 * Near realtime content will be notified via twitter(users should follow a determined Twitter account to access messages) to Users.
 * The system will be able to publish data related content as messages(when the source is twitter it may be a retweet) to a twitter accounts. 
 * Two twitter accounts will exits for notification one for english content and another for spanish content(it could be native or translated).
-* The system will provided a dashboard with the ability to filter by categories of data engineering related topics. 
-* We will maintain a database of data engineering content. 
+* The system will provide a dashboard with the ability to filter by categories of data engineering related content. 
+* API to serve the dashboard of data engineering related content. 
+* We will maintain a database of urls+metadata to data engineering related content. 
 * if the author of the content delete the content and there is a way to identify it via the social network api, it will also be deleted from the system. If the social network api does not provide this content then we will provide and api of our own to do this. 
 
 
@@ -42,31 +43,43 @@ Provide a centralized source of near-realtime data engineering/data infrastructu
 Let's assume we are monitoring a total of 1000 users and each day a total of 500 publications are done.  
 
 **How many data engineering related content per day ?**: Let's assume on average half of the publications are data engineering related content, then we will have:  
-500 publications / 2 => 250/day (DE publications)
+> 500 publications / 2 => 250/day (DE publications)
+
+**Storage Estimates ?**: Let’s say each content url has an average of 65 characters and we need two bytes to store a character without compression. Let’s assume we need 30 bytes to store metadata with each content (like ID, timestamp, category, etc.). Total storage we would need:
+> 250*(130+30)bytes => 40kb/day
 
 
 ## Phases
 
-The proposed system will use an open source and cloud agnostic approach using kubernetes to run all the components, this will probably increase costs but it is for learning purposes. The Architecture will be developed in multiple phases. This document covers **Phase 1**, although details for upcoming phases are considered **out of scope**, notes for next steps will be considered as Phase 2.
+The proposed system will use an open source and cloud agnostic approach using kubernetes to run all the components, this will probably increase costs but it is for learning purposes. The Architecture will be developed in multiple phases. This document covers **Phase 1**, although details for upcoming phases are considered **out of scope**. Notes for next steps will be considered as Phase 2.
 
 ### Phase 1
 
-The first fase relies on apache kafka that will hold all the events coming from sources like twitter or reddit, events will be pulled from sources in ranges of 1 to 5 minutes using akka http and stored in kafka, also deduplication will be handle inside this component by verifying message uniqueness agains a database. The events in kafka will be processed using spark streaming where filtering will be applied based on a list of key words, apache spark is being chosen here because in later phases we are going to use NLP to filter by data engineering related content.  The end result will be sink to a twitter account and will be stored in a cassandra database. 
+The first fase relies on apache kafka that will hold all the events coming from sources like twitter or reddit, events will be pulled from sources in ranges of 1 to 5 minutes using akka http and stored in kafka, also deduplication will be handle inside this component by verifying message uniqueness agains a database. The events in kafka will be processed using spark streaming where filtering will be applied based on a list of key words, apache spark is being chosen here because in later phases we are going to use NLP to filter by data engineering related content.  The end result will be sink to a twitter account and will be stored in a postgresql database. 
+
+I wanted to use apache cassandra for learning purposes but i don't have the queries of the dashboard mapped, so if I use it now I am not going to be able to correctly model the database and make cassandra perform well. 
 
 ### Phase 2
+The following are features considered for upcoming development.
+* The system will support pulling content from reddit and rss. 
+* The system will be moved to serverless technologies to decrease costs.  
+* The system will be able to categorized content base on specific data engineering related topics i.e streaming processing, batch processing, operational metadata etc.
+* The system will provide a dashboard with the ability to filter by categories of data engineering related topics. 
+* if the author of the content delete the content and there is a way to identify it via the social network api, it will also be deleted from the system. If the social network api does not provide this content then we will provide and api of our own to do this.
+
 
 ## Architecture
 
-
 ### Architecture diagram 
+The following diagram shows a high level components communication:
 
 
-### External components
+### Sequence diagram
 
 
 ### Internal components
 
 
-### End-to-End flow of tweets sequence diagram
+### End-to-End flow of content sequence diagram
 
 ## Data Structures
