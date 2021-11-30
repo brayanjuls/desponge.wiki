@@ -79,12 +79,11 @@ The following diagram shows a high level components communication:
 ### Internal components
 * **Twitter Client - Consumer**: k8 pod triggered every five minutes by a cronjob event, this pod performs one request to the twitter list lookup api to obtain the latest 100 messages and deduplication will be handle at kafka level by using exactly once semantic. The tweet url will be the key of the event and the body will be the same json body that arrives as the request response. 
 
-* **Twitter Client - Producer**:
+* **Twitter Client - Producer**: k8s pod triggered by an event published to the kafka topic **dec_categorized_content**, this pod performs one request to the manage tweets api to tweet a quote of the categorized content using the category as text, this is only for content that comes from twitter, for other sources the url and category will be used as text for the tweet. It will perform one request to the api  for each event. Additionally it will persist the categorized url of the content to a postgresql database, the schema of the content stored will be defined in the Data Structure section of this document. 
 
-* **Kafka Topics**:
+* **Kafka Topics**: we are going to have multiple topics, one for each source that will represent raw data, those topics will store the url of the content as key and the request response as the body. Also we are going to have one topic for the content categorized, the schema of the events in this topic will be defined in the Data Structure section of this document.
 
-* **Stream Processing App**:
-
+* **Stream Processing App**: spark streaming component in k8s that will consume events from each raw topic, filter and categorized them to data engineering related content, in the first phase the filtering and categorization will be done using a set of keywords for simplicity in the second phase this component will use a NPL to recognize data engineering related content. The processing result will be published to the kafka topic **dec_categorized_content**. As this component will live inside k8s a spark cluster must be deployed in that environment. 
 
 
 ### End-to-End flow of DEC sequence diagram
