@@ -162,42 +162,25 @@ value: {
                     "name": "tweet",
                     "type": "record",
                     "fields": [
+                        {"name": "id", "type": "string"},
+                        {"name": "text", "type": "string"},
+                        {"name": "url", "type": "string"},    
                         {"name": "lang", "type": "string"},
                         {"name": "created_at", "type": "string"},
-                        {"name": "text", "type": "string"},
-                        {"name": "id", "type": "string"},
-                        {"name": "author_id", "type": "string"}
+                        {
+                            "name": "author", 
+                            "type": "record", 
+                            "fields": [
+                                {"name": "name", "type": "string"},
+                                {"name": "username", "type": "string"},
+                                {"name": "created_at", "type": "string"},
+                                {"name": "id", "type": "string"}
+                            ]
+                        },
+                        {"name": "retweeted", "type": "boolean"}
                     ]                    
                 }                  
             }
-        },
-        {
-            "name":"includes",
-            "type":"record",
-            "fields": [
-                {
-                    "name":"users",
-                    "type":"array",
-                    "items": {
-                        "name":"user",
-                        "type":"record",
-                        "fields":[
-                            {"name": "name", "type": "string"},
-                            {"name": "username", "type": "string"},
-                            {"name": "created_at", "type": "string"},
-                            {"name": "id", "type": "string"}
-                        ]
-                    }
-                }
-            ]
-        },
-        {
-            "name":"meta",
-            "type":"record",
-            "fields": [
-                {"name": "result_count", "type": "int"},
-                {"name": "next_token", "type": "string"}
-            ]
         }          
     ],
     "name":"twitter_de_content",
