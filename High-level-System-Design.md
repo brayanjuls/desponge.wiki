@@ -56,7 +56,7 @@ The proposed system will use an open source and cloud agnostic approach using ku
 
 ### Phase 1
 
-The first fase relies on apache kafka that will hold all the events coming from sources like twitter or reddit, events will be pulled from sources in ranges of 1 to 5 minutes using a scala app and stored in kafka, also deduplication will be handle inside this component by verifying message uniqueness agains a database. The events in kafka will be processed using spark streaming where filtering will be applied based on a list of key words, apache spark is being chosen here because in later phases we are going to use NLP to filter by data engineering related content.  The end result will be sink to a twitter account and will be stored in a postgresql database. 
+The first fase relies on postgres that will hold all the events coming from sources like twitter or reddit, events will be pulled from sources in ranges of 1 to 5 minutes using a scala app and postgres as raw storage, also deduplication will be handle inside postgres by persisting using the insert or ignore mechanism in case the data is duplicated. The events in postgres will be published to kafka through a CDC engine(debezium), kafka was not choose as a raw storage because publishing the events directly from source to kafka will made the deduplication process complex. The events in kafka will be processed using spark streaming where filtering will be applied based on a list of keywords, apache spark is being chosen here because in later phases we are going to use NLP to filter by data engineering related content.  The end result will be sink to a twitter account and will be stored in a postgresql database. 
 
 I wanted to use apache cassandra for learning purposes but i don't have the queries of the dashboard mapped, so if I use it now I am not going to be able to correctly model the database and make cassandra perform well. 
 
@@ -73,7 +73,7 @@ The following are features considered for upcoming development.
 
 ### Architecture diagram 
 The following diagram shows a high level components communication:
-![DEC Diagram](https://drive.google.com/uc?export=view&id=1Qxv6M8bAEb4dWb4CKtkjjDU3MN_eGmEa)
+![DEC Diagram](https://drive.google.com/uc?export=view&id=1LVgkuIipq6Wq7YeMiGgIpC5UOErxk1d-)
 
  
 ### Internal components
