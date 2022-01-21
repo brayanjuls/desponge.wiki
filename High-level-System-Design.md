@@ -149,41 +149,230 @@ value: {
 }
 ```
 
-**Schema kafka topic twitter_de_content**
+**Schema kafka topic testing_debezium.source.tweets**
 ```
 key: "https://twitter.com/gunnarmorling/status/1468885449636823040"
 value: {
-    "fields":[
-        {
-            "name": "data",
-            "type":{
-                "type":"array",
-                "items":{
-                    "name": "tweet",
-                    "type": "record",
-                    "fields": [
-                        {"name": "id", "type": "string"},
-                        {"name": "text", "type": "string"},
-                        {"name": "url", "type": "string"},    
-                        {"name": "lang", "type": "string"},
-                        {"name": "created_at", "type": "string"},
-                        {
-                            "name": "author", 
-                            "type": "record", 
-                            "fields": [
-                                {"name": "name", "type": "string"},
-                                {"name": "username", "type": "string"},
-                                {"name": "created_at", "type": "string"},
-                                {"name": "id", "type": "string"}
-                            ]
-                        },
-                        {"name": "retweeted", "type": "boolean"}
-                    ]                    
-                }                  
-            }
-        }          
+    "type": "struct",
+    "fields": [
+      {
+        "type": "struct",
+        "fields": [
+          {
+            "type": "string",
+            "optional": false,
+            "field": "id"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "text"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "url"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "lang"
+          },
+          {
+            "type": "int32",
+            "optional": true,
+            "name": "io.debezium.time.Date",
+            "version": 1,
+            "field": "created_at"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_name"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_user_name"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_email"
+          },
+          {
+            "type": "boolean",
+            "optional": true,
+            "field": "retweeted"
+          }
+        ],
+        "optional": true,
+        "name": "testing_debezium.source.tweets.Value",
+        "field": "before"
+      },
+      {
+        "type": "struct",
+        "fields": [
+          {
+            "type": "string",
+            "optional": false,
+            "field": "id"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "text"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "url"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "lang"
+          },
+          {
+            "type": "int32",
+            "optional": true,
+            "name": "io.debezium.time.Date",
+            "version": 1,
+            "field": "created_at"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_name"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_user_name"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "author_email"
+          },
+          {
+            "type": "boolean",
+            "optional": true,
+            "field": "retweeted"
+          }
+        ],
+        "optional": true,
+        "name": "testing_debezium.source.tweets.Value",
+        "field": "after"
+      },
+      {
+        "type": "struct",
+        "fields": [
+          {
+            "type": "string",
+            "optional": false,
+            "field": "version"
+          },
+          {
+            "type": "string",
+            "optional": false,
+            "field": "connector"
+          },
+          {
+            "type": "string",
+            "optional": false,
+            "field": "name"
+          },
+          {
+            "type": "int64",
+            "optional": false,
+            "field": "ts_ms"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "name": "io.debezium.data.Enum",
+            "version": 1,
+            "parameters": {
+              "allowed": "true,last,false,incremental"
+            },
+            "default": "false",
+            "field": "snapshot"
+          },
+          {
+            "type": "string",
+            "optional": false,
+            "field": "db"
+          },
+          {
+            "type": "string",
+            "optional": true,
+            "field": "sequence"
+          },
+          {
+            "type": "string",
+            "optional": false,
+            "field": "schema"
+          },
+          {
+            "type": "string",
+            "optional": false,
+            "field": "table"
+          },
+          {
+            "type": "int64",
+            "optional": true,
+            "field": "txId"
+          },
+          {
+            "type": "int64",
+            "optional": true,
+            "field": "lsn"
+          },
+          {
+            "type": "int64",
+            "optional": true,
+            "field": "xmin"
+          }
+        ],
+        "optional": false,
+        "name": "io.debezium.connector.postgresql.Source",
+        "field": "source"
+      },
+      {
+        "type": "string",
+        "optional": false,
+        "field": "op"
+      },
+      {
+        "type": "int64",
+        "optional": true,
+        "field": "ts_ms"
+      },
+      {
+        "type": "struct",
+        "fields": [
+          {
+            "type": "string",
+            "optional": false,
+            "field": "id"
+          },
+          {
+            "type": "int64",
+            "optional": false,
+            "field": "total_order"
+          },
+          {
+            "type": "int64",
+            "optional": false,
+            "field": "data_collection_order"
+          }
+        ],
+        "optional": true,
+        "field": "transaction"
+      }
     ],
-    "name":"twitter_de_content",
-    "type":"record"
+    "optional": false,
+    "name": "testing_debezium.source.tweets.Envelope"
 }
 ```
